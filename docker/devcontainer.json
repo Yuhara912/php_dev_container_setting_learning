@@ -1,12 +1,20 @@
 {
     "name": "PHP 7 Study Environment",
 
+    // 変更メモ:
+    // 以前は Dockerfile の docker-php-ext-install と同じ RUN ブロック内に
+    // `git clone https://github.com . && \` が含まれていたが削除済み。
+    // 現在は git 導入を apt-get の RUN ブロックへ分離している。
+
     "build": {
         "dockerfile": "Dockerfile",
         "context": ".."
     },
 
     "workspaceFolder": "/var/www/html",
+
+    "postCreateCommand": "git config --global init.defaultBranch main",
+    // devcontainer.jsonでgitを使用する
 
     "customizations": {
         "vscode": {
